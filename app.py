@@ -55,6 +55,17 @@ Weiter unten: der Abschnitt **🔬 Experimente**, **🚧 Wo die Annahmen enden**
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/in-regalen-packen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Rechtecke sollen ohne Überlappung in möglichst wenige gleich große Behälter. Ein einfacher Weg legt sie in waagerechte Reihen, Regale genannt: Das erste Rechteck bestimmt, wie hoch eine Reihe ist. Dieses Programm zeigt, was davon abhängt, ob man nur in die neueste Reihe legt oder in die erste passende, und in welcher Reihenfolge man die Rechtecke nimmt. In den untersuchten Gruppen von Zufallsaufgaben war das Ordnen nach der Höhe im Mittel am besten. Die Rechtecke sind erfunden, werden nicht gedreht und sind alle vorab bekannt. Die Zahlen gelten für sie, nicht für Ihren Zuschnitt oder Ihre Ladung.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/in-regalen-packen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert Packen mit Regalen", expanded=True):
     st.markdown(
         """
@@ -197,6 +208,23 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/in-regalen-packen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $n$ Rechtecke mit ganzzahliger Breite und Höhe und quadratische Behälter der Seitenlänge $C$. Gesucht ist eine Platzierung aller Rechtecke ohne Überlappung und ohne Drehung in möglichst wenigen Behältern.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n$ | Zahl der Rechtecke |
+| $w_i$, $h_i$ | Breite und Höhe von Rechteck $i$ |
+| $C$ | Seitenlänge eines Behälters |
+| $\mathrm{OPT}$ | kleinste mögliche Zahl von Behältern über alle Platzierungen |
+| $L$ | untere Schranke: mit weniger Behältern kommt keine Platzierung aus |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/in-regalen-packen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** *Gegeben:* Rechtecke mit ganzzahliger Breite und Höhe und Behälter der Größe $C \times C$. *Gesucht:* eine überlappungsfreie Platzierung aller Rechtecke in möglichst wenigen Behältern, ohne Drehung.
