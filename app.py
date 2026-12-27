@@ -243,7 +243,7 @@ with st.expander("📐 Mathematische Formulierung"):
 
 **Exaktes Optimum** (Generator, nicht die App). Ein Zuordnungsmodell mit Bedingungen „keine Überlappung“ für jeden Behälter (CP-SAT, `NoOverlap2D`), minimiert die Zahl benutzter Behälter; das Optimum gilt über alle Packungen, nicht nur Regalpläne. Bei den beiden Beispielen steht es als Konstante und wird in den Tests nachgerechnet.
 
-**Literatur** (Zusammenfassungen aus Suchtreffern, Originale nicht gelesen). Coffman, Garey, Johnson und Tarjan (SIAM Journal on Computing 9, 1980) analysieren Regalverfahren (NFDH, FFDH und weitere) für das Streifenpacken, bei dem die Höhe eines Streifens unendlicher Höhe minimiert wird; das ist nicht dasselbe wie die Behälter dieser Demo. Die Demo übernimmt daraus keine Zahl und keine Gütegarantie.
+**Literatur.** Coffman, Garey, Johnson und Tarjan (SIAM Journal on Computing 9, 1980) führten NFDH und FFDH für das Streifenpacken ein (ein Streifen fester Breite, dessen benötigte Höhe minimiert wird, ohne Drehung), mit den asymptotischen Güten 2 und 1,7. Zitiert nach der Übersicht von Christensen, Khan, Pokutta und Tetali, *Multidimensional Bin Packing and Other Related Problems: A Survey* (frei bereitgestellte Fassung, die Abschnitte zu NFDH und zum Streifenpacken); das Original wurde nicht gelesen. Streifenpacken ist nicht dasselbe wie die Behälter dieser Demo, eine Garantie für sie folgt daraus nicht.
         """
     )
 

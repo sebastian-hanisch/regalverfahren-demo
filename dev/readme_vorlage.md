@@ -54,7 +54,7 @@ Alle Zahlen sind Messungen an den Instanzen dieser Demo (feste Seeds), nachgerec
 - Das Optimum gilt über **alle** Packungen, nicht nur über Regalpläne; ein Teil des Abstands „Regalplan minus Optimum“ liegt am Regal als Dekodierer. Freie Platzierung ohne Regale (Skyline, MaxRects) ist nicht Gegenstand dieses Stücks.
 - Das Optimum bei 20 Rechtecken kommt aus CP-SAT mit Zeitlimit; die nicht entschiedenen Instanzen sind die schweren und fehlen im Mittel. Bei mittleren Rechtecken sind 27 von 100 offen, der Mittelwert dort ist deshalb nach unten verzerrt, und die Zahl hängt von der Rechenzeit ab.
 - Bei 40 und 80 Rechtecken fehlt das Optimum; die Schranke ist in 2D locker (schon bei 12 mittleren Rechtecken liegt das Optimum in 33 von 100 Instanzen darüber), also ist dort nur der Vergleich der Kombinationen belastbar, und nur für Unterschiede deutlich über der Streuung der Mittel, nicht der Abstand zur Schranke.
-- Die Literaturhinweise (Coffman u. a. 1980 zu Regalverfahren beim Streifenpacken) stammen aus Suchtreffern, das Original wurde nicht gelesen; es wird keine Zahl und keine Gütegarantie daraus übernommen, und das Streifenproblem ist nicht dasselbe wie die Behälter dieser Demo.
+- Coffman u. a. (1980) zu Regalverfahren beim Streifenpacken sind nach der Übersicht von Christensen, Khan, Pokutta und Tetali (*Multidimensional Bin Packing and Other Related Problems: A Survey*, die Abschnitte zu NFDH und zum Streifenpacken) zitiert, das Original wurde nicht gelesen. Die dort genannten asymptotischen Güten (NFDH 2, FFDH 1,7) gelten für das Streifenproblem, nicht für die Behälter dieser Demo.
 - Das Raster sagt nichts über Rechtecke, die einzeln nacheinander ohne Kenntnis der späteren eintreffen (Online-Packen, Konzepte-Reihe Online-Algorithmen).
 
 ### Annahmen, Grenzen und bekannte Probleme (Text wie in der App)
@@ -63,7 +63,7 @@ Alle Zahlen sind Messungen an den Instanzen dieser Demo (feste Seeds), nachgerec
 
 ## Verifikation
 
-- **Kern:** Next, First und Best Fit mit den Schlüsseln Lieferung und Höhe an einer von Hand gerechneten Mini-Instanz (sechs Rechtecke, Behälter 10 mal 10, mit den Platzierungen); Best Fit an einem Handbeispiel mit eindeutiger Wahl; beide Handbeispiele der App, Beispiel 1 mit den Behältern und Platzierungen der Packungen Next/Lieferung und First/Höhe; unabhängiger Packungsprüfer; Randfälle (leere Eingabe, ein Rechteck, Rechteck gleich Behälter, Grenzen inklusive, zu hohes Rechteck, kein Platz oben, ungültige Eingaben).
+- **Kern:** Next, First und Best Fit mit den Schlüsseln Lieferung und Höhe an einer von Hand gerechneten Mini-Instanz (sechs Rechtecke mit Breite × Höhe 6×4, 5×3, 3×2, 4×3, 4×3 und 4×2, zusammen Fläche 77, Behälter 10 mal 10, mit den Platzierungen); Best Fit an einem Handbeispiel mit eindeutiger Wahl; beide Handbeispiele der App, Beispiel 1 mit den Behältern und Platzierungen der Packungen Next/Lieferung und First/Höhe; unabhängiger Packungsprüfer; Randfälle (leere Eingabe, ein Rechteck, Rechteck gleich Behälter, Grenzen inklusive, zu hohes Rechteck, kein Platz oben, ungültige Eingaben).
 - **Orakel** (`tests/test_oracle_regalverfahren.py`): die drei Regeln gegen eine bewusst naive Zweitumsetzung (40 Instanzen, vier Schlüssel); das Optimum aus CP-SAT gegen eine vollständige Aufzählung aller ganzzahligen Positionen in sehr kleinen Behältern (25 Instanzen mit höchstens 4 Rechtecken); die Schranken nie über dem Optimum und alle Heuristiken nie darunter; Eigenschaften: gemeinsames Skalieren, Eingabereihenfolge bei sortierten Schlüsseln, bei Höhensortierung nehmen die Regalhöhen im Behälter nach oben nicht zu, jedes Rechteck ist höchstens so hoch wie sein Regal.
 - **Messraster:** jede der 16 Zellen wird frisch gerechnet und exakt mit `rgv_precomputed.json` verglichen, bei 20 Rechtecken eine Stichprobe mit CP-SAT; jede Zahl dieser README als Textsuche (`tests/test_claims.py`).
 - **Verdikte:** alle Zweige und Schwellen an von Hand gesetzten Werten (`tests/test_verdicts.py`).
@@ -98,7 +98,7 @@ Alle Zahlen sind Messungen an den Instanzen dieser Demo (feste Seeds), nachgerec
 
 - **Drehung der Rechtecke und freie Platzierung (Skyline, MaxRects):** nicht Gegenstand dieses Stücks.
 - **Optimum bei mehr als 20 Rechtecken:** CP-SAT lässt schon bei 20 mittleren Rechtecken viele Instanzen offen.
-- **Gütegarantien und Zahlen aus der Literatur:** Die Originale wurden nicht gelesen.
+- **Gütegarantien der Literatur nachmessen:** Die Güten beim Streifenpacken sind nicht nachgemessen; die Originale wurden nicht gelesen.
 
 ## Lokal ausführen
 
